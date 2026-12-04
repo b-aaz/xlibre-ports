@@ -22,4 +22,6 @@ LIB_DEPENDS+=	libxcb-render-util.so:x11/xcb-util-renderutil \
 		libxcb-keysyms.so:x11/xcb-util-keysyms \
 		libxcb-util.so:x11/xcb-util
 
+PLIST_FILES=	share/man/man1/Xkdrive.1.gz
+
 .include "../xlibre-server/Makefile.common"
