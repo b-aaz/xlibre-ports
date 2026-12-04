@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-input-egalax
-PORTVERSION=	25.0.0
+DISTVERSION=	25.0.0
 PORTREVISION=	1
 CATEGORIES=	x11-drivers
 

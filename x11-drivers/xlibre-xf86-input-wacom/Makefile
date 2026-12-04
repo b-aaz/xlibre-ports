@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-input-wacom
-PORTVERSION=	25.0.0
+DISTVERSION=	25.0.0
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	b-aazbsd@proton.me

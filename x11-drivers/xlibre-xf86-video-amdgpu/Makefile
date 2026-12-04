@@ -1,7 +1,7 @@
 # this port is for future amdgpu kernel support testing.
 
 PORTNAME=	xlibre-xf86-video-amdgpu
-PORTVERSION=	25.1.2
+DISTVERSION=	25.1.2
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	b-aazbsd@proton.me
