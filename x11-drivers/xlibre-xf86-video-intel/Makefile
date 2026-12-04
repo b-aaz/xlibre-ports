@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-video-intel
-PORTVERSION=	25.0.3
+DISTVERSION=	25.0.3
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	b-aazbsd@proton.me

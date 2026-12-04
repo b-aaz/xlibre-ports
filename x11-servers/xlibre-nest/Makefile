@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-nest
-PORTVERSION=	${XLIBRE_VER}
+DISTVERSION=	${XLIBRE_VER}
 CATEGORIES=	x11-servers
 
 MAINTAINER=	b-aazbsd@proton.me
