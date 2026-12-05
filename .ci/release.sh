@@ -47,19 +47,17 @@ sanity_check(){
 	cmd_exe_exists_die 'git'
 }
 
-ref_exists(){
-	git ls-remote --exit-code \
-		"${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" "${1}" \
-		2> /dev/null > /dev/null
-}
-
 gh_sane_api(){
 	awk 'BEGIN{
 		c="gh auth token"
 		c|getline tok
 		close(c)
 		print "header=\"Authorization: token " tok "\""}' |
-			curl -s -K - "${GITHUB_API_URL}/${1}"
+			curl -f -s -K - "${GITHUB_API_URL}/${1}"
+}
+
+ref_exists(){
+	gh_sane_api "repos/${GITHUB_REPOSITORY}/commits/${1}" 2>/dev/null >/dev/null
 }
 
 latest_commit_json(){ leep;
@@ -258,7 +256,7 @@ if "${final_release}"; then
 				puts "${VER_MSG}"
 				puts
 			fi
-			generate_commit_log 'commit_log' "${VER_OLD}" "${GITHUB_REF_NAME}"
+			generate_commit_log 'commit_log' "${VER_OLD}" "${GITHUB_SHA}"
 			puts "${commit_log?}"
 		} >> "${GITHUB_STEP_SUMMARY}"
 		gh release edit "${VER_NEW}" -F "${GITHUB_STEP_SUMMARY}"
@@ -322,7 +320,7 @@ else
 				puts "${VER_MSG}"
 				puts
 			fi
-			generate_commit_log 'commit_log' "${VER_OLD}" "${GITHUB_REF_NAME}"
+			generate_commit_log 'commit_log' "${VER_OLD}" "${GITHUB_SHA}"
 			puts "${commit_log?}"
 		} > "${GITHUB_STEP_SUMMARY}"
 		err 'dbg: Generated the complete build step summary'
