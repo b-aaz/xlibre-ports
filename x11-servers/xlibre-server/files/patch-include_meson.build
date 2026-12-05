@@ -9,24 +9,3 @@
  conf_data.set('HAVE_GETUID', cc.has_function('getuid') ? '1' : false)
  conf_data.set('HAVE_GETEUID', cc.has_function('geteuid') ? '1' : false)
  conf_data.set('HAVE_ISASTREAM', cc.has_function('isastream') ? '1' : false)
---- meson.build.orig
-+++ meson.build
-@@ -456,10 +456,8 @@ endif
- 
- if host_machine.system() in ['freebsd', 'openbsd']
-    epoll_dep = dependency('epoll-shim')
--   epoll_inc = join_paths(epoll_dep.get_variable('prefix'), get_option('includedir'), 'libepoll-shim')
- else
-    epoll_dep = []
--   epoll_inc = ''
- endif
- 
- have_eventfd = cc.has_header('sys/eventfd.h', dependencies: epoll_dep)
-@@ -614,7 +612,6 @@ inc = include_directories(
-     'miext/sync',
-     'dix',
-     'include',
--    epoll_inc,
- )
- 
- build_xselinux = false

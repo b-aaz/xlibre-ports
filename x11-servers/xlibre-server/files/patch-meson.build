@@ -1,0 +1,29 @@
+--- meson.build.orig
++++ meson.build
+@@ -456,10 +456,8 @@ endif
+ 
+ if host_machine.system() in ['freebsd', 'openbsd']
+    epoll_dep = dependency('epoll-shim')
+-   epoll_inc = join_paths(epoll_dep.get_variable('prefix'), get_option('includedir'), 'libepoll-shim')
+ else
+    epoll_dep = []
+-   epoll_inc = ''
+ endif
+ 
+ have_eventfd = cc.has_header('sys/eventfd.h', dependencies: epoll_dep)
+@@ -614,7 +612,6 @@ inc = include_directories(
+     'miext/sync',
+     'dix',
+     'include',
+-    epoll_inc,
+ )
+ 
+ build_xselinux = false
+@@ -815,7 +818,6 @@ if build_namespace
+ endif
+
+ subdir('hw')
+-subdir('abi')
+
+ if (get_option('tests') and host_machine.system() != 'windows' and build_xserver)
+     subdir('test')
