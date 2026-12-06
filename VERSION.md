@@ -1,4 +1,24 @@
 
+2026.12.06
+- Made release note commit logs use the full SHA of the branch head's commit
+  instead of just the branch ref, to make their links to the compare page
+  consistent over time.
+- Moved to (beta) Xserver release candidate 25.1.12-rc2.
+  Fixed many of the patch files to work with new upstream changes.
+  Enabled seatd on DFBSD.
+  Enabled the Xkdrive man page for xlibre-ephyr.
+  Fixed Mesa dependencies.
+  And more that can be read on the commit message.
+- (Fix) Moved scfb to release candidate 25.0.1-rc1.
+  This is a fix of the last move to 25.0.1-rc1, this time it was done properly
+  with the help of the added support for release candidates.
+- Moved libinput to release candidate 25.0.2-rc2.
+- Added support for release candidates for all ports.
+  This commit moved all non-meta-ports to use DISTVERSION instead of
+  PORTVERSION and added support for using versions ending in -rc for both
+  servers and drivers.  The resulting packages of release candidates will have
+  a '.r`num`' version suffix.
+
 2026.11.16.1
 
 - Forced pushed and fixed some mistakes I made in git history, unified branch
