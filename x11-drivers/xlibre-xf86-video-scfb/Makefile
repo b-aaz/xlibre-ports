@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-video-scfb
-PORTVERSION=	25.0.1
+DISTVERSION=	25.0.1-rc1
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	b-aaz@proton.me
@@ -9,8 +9,6 @@ WWW=		https://github.com/X11Libre/xf86-video-scfb
 LICENSE=	BSD2CLAUSE
 
 USES=		xlibre-cat:driver
-
-GH_TAGNAME=	${PORTNAME}-25.0.1-rc1
 
 PLIST_FILES=	${MODULEDIR}/drivers/scfb_drv.so \
 		share/man/man4/scfb.4x.gz

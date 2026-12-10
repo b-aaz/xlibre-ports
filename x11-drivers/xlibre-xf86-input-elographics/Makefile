@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-input-elographics
-PORTVERSION=	25.0.1
+DISTVERSION=	25.0.1
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	b-aazbsd@proton.me

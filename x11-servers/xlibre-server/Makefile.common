@@ -17,10 +17,9 @@ LIBUNWIND_DESC= Enable libunwind. (For better stack traces in case of an error)
 SERVERS=	xorg xnest xephyr xvfb
 SERVERNAME=	${PORTNAME:S/^xlibre-/x/:S/xserver/xorg/}
 
-BUILD_DEPENDS+=	${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-dri
+BUILD_DEPENDS+=	${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs
 RUN_DEPENDS+=	xkeyboard-config>=2.5:x11/xkeyboard-config \
-		xkbcomp:x11/xkbcomp \
-		${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-dri
+		xkbcomp:x11/xkbcomp
 
 MESON_ARGS+=	-Dxwin=false \
 		-Dxquartz=false \
@@ -57,15 +56,19 @@ MESON_ARGS+=	-Dudev=false \
 PLIST=
 PKGMESSAGE=
 BINARY_NAME=	${SERVERNAME:C/^(.).*/\1/:tu}${SERVERNAME:C/^.//}
-PLIST_FILES=	bin/${BINARY_NAME} \
+PLIST_FILES+=	bin/${BINARY_NAME} \
 		share/man/man1/${BINARY_NAME}.1.gz
 .endif
 
 .include <bsd.port.pre.mk>
 .if ${OPSYS}==DragonFly
 AMD64=x86_64
+# DFBSD still uses the pre-shuffle mesa-dri.
+RUN_DEPENDS+=${LOCALBASE}/include/GL/internal/dri_interface.h:graphics/mesa-dri
 .else
 AMD64=amd64
+# virtio is the best target as it's built regardless of mesa-dri options.
+RUN_DEPENDS+=${LOCALBASE}/lib/dri/virtio_gpu_drv_video.so:graphics/mesa-dri
 .endif
 
 .if ${PORT_OPTIONS:MLIBUNWIND}

@@ -108,11 +108,11 @@ GH_ACCOUNT?=		X11Libre
 # Set the GitHub upstream.
 .  if ${_XLIBRE_CAT} == driver
 # Removes the xlibre- suffix from the PORTNAME
-GH_PROJECT?=	${PORTNAME:tl:C/xlibre-//}
-GH_TAGNAME?=	${PORTNAME}-${PORTVERSION}
+GH_PROJECT?=	${PORTNAME:tl:S/^xlibre-//}
+DISTVERSIONPREFIX?=	${PORTNAME}-
 .  elif ${_XLIBRE_CAT} == server
-GH_PROJECT?=	xserver
-GH_TAGNAME?=	xlibre-xserver-${PORTVERSION}
+GH_PROJECT?=		xserver
+DISTVERSIONPREFIX=	xlibre-xserver-
 .  endif
 
 .  if ${_XLIBRE_BUILDSYS} == meson
