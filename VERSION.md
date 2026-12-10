@@ -1,4 +1,9 @@
 
+2026.12.10.1
+
+- Moved to (beta) Xserver release 25.2.4.
+
+
 2026.12.06.1
 - Made release note commit logs use the full SHA of the branch head's commit
   instead of just the branch ref, to make their links to the compare page
