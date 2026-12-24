@@ -1,4 +1,15 @@
 
+2026.12.23
+# Merry Christmas!
+## Special solstice branch swap!
+- Old beta branch is the new stable, merged into dev, merged into master.
+  (Old Xserver beta release 25.2.4 is the new stable.)
+- Moved vmware to release candidate 25.0.1-rc1.
+  (included small but important fixes, deemed it better to use the RC.)
+- Moved amdgpu to release 25.1.3.
+- Moved libinput to release 25.0.2.
+  (promotion of -rc2.)
+
 2026.12.10
 
 - Moved to Xserver release 25.1.12.
