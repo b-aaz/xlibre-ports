@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-video-vmware
-DISTVERSION=	25.0.0
+DISTVERSION=	25.0.1-rc1
 PORTREVISION=	1
 CATEGORIES=	x11-drivers
 

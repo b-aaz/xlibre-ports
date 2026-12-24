@@ -1,5 +1,5 @@
 PORTNAME=	xlibre-xf86-input-libinput
-DISTVERSION=	25.0.2-rc2
+DISTVERSION=	25.0.2
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	b-aazbsd@proton.me
