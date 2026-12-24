@@ -13,7 +13,7 @@ CONFLICTS=	xorg-server
 USES+=		xlibre-cat:server
 
 OPTIONS_SUB=	YES
-OPTIONS_DEFINE=	UDEV SUID NVIDIA_ABI INPUTTEST SEATD
+OPTIONS_DEFINE=	UDEV SUID NVIDIA_ABI INPUTTEST SEATD NULLDRV
 OPTIONS_DEFAULT=UDEV SUID INPUTTEST SEATD
 
 UDEV_DESC=		Enable udev. (For libinput & autoconfiguration/hotplug)
@@ -32,6 +32,9 @@ NVIDIA_ABI_MESON_TRUE=	legacy_nvidia_padding legacy_nvidia_340x
 INPUTTEST_DESC=		Build inputtest driver. (For testing and automation)
 INPUTTEST_MESON_TRUE=	xf86-input-inputtest
 
+NULLDRV_DESC=		Build null drivers. (For testing and very special setups)
+NULLDRV_MESON_TRUE=	xf86-input-null xf86-video-null
+
 SEATD_DESC=		Build with seatd support. (For running X unprivileged)
 SEATD_MESON_TRUE=	seatd_libseat
 SEATD_LIB_DEPENDS=	libseat.so:sysutils/seatd
@@ -42,7 +45,8 @@ LIB_DEPENDS+=	libxcvt.so:x11/libxcvt \
 		libepoxy.so:graphics/libepoxy
 
 MESON_ARGS+=	-Dlog_dir=/var/log \
-		-Ddrm=true
+		-Ddrm=true \
+		-Dxvmc=true
 
 PLIST_SUB+=	FONTPATHD="${FONTPATHD:S,^${PREFIX}/,,}"
 

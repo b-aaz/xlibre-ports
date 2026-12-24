@@ -51,7 +51,6 @@ include/xorg/micmap.h
 include/xorg/micoord.h
 include/xorg/migc.h
 include/xorg/miline.h
-include/xorg/mioverlay.h
 include/xorg/mipict.h
 include/xorg/mipointer.h
 include/xorg/mipointrst.h
@@ -129,6 +128,7 @@ include/xorg/xkbrules.h
 include/xorg/xkbsrv.h
 include/xorg/xkbstr.h
 include/xorg/xlibre-server.h
+include/xorg/xlibre_membarrier.h
 include/xorg/xlibre_ptrtypes.h
 include/xorg/xorg-server.h
 include/xorg/xorgVersion.h
@@ -138,6 +138,8 @@ include/xorg/xvmcext.h
 lib/xorg/modules/xlibre-25/drivers/modesetting_drv.so
 lib/xorg/modules/xlibre-25/extensions/libglx.so
 %%INPUTTEST%%lib/xorg/modules/xlibre-25/input/inputtest_drv.so
+%%NULLDRV%%lib/xorg/modules/xlibre-25/drivers/null_drv.so
+%%NULLDRV%%lib/xorg/modules/xlibre-25/input/nullinput_drv.so
 lib/xorg/modules/xlibre-25/libexa.so
 lib/xorg/modules/xlibre-25/libfbdevhw.so
 lib/xorg/modules/xlibre-25/libglamoregl.so
