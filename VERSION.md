@@ -1,4 +1,16 @@
 
+2026.12.23.1
+# Merry Christmas!
+## Special solstice branch swap!
+- !!! New port; Xsixel an Xserver that renders to a SIXEL-capable terminal. !!!
+- Moved to (beta) Xserver release 25.3.0.
+  (New 25.3.X branch.)
+- Moved vmware to release candidate 25.0.1-rc1.
+  (included small but important fixes, deemed it better to use the RC.)
+- Moved amdgpu to release 25.1.3.
+- Moved libinput to release 25.0.2.
+  (promotion of -rc2)
+
 2026.12.10.1
 
 - Moved to (beta) Xserver release 25.2.4.
