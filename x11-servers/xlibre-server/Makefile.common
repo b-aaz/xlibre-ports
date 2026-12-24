@@ -14,7 +14,7 @@ OPTIONS_DEFINE+=LIBUNWIND
 OPTIONS_DEFAULT+=LIBUNWIND
 LIBUNWIND_DESC= Enable libunwind. (For better stack traces in case of an error)
 
-SERVERS=	xorg xnest xephyr xvfb
+SERVERS=	xorg xnest xephyr xvfb xsixel
 SERVERNAME=	${PORTNAME:S/^xlibre-/x/:S/xserver/xorg/}
 
 BUILD_DEPENDS+=	${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs
