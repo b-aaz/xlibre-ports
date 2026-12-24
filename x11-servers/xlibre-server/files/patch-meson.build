@@ -12,9 +12,9 @@
  
  have_eventfd = cc.has_header('sys/eventfd.h', dependencies: epoll_dep)
 @@ -614,7 +612,6 @@ inc = include_directories(
-     'randr',
-     'render',
-     'xfixes',
+     'miext/sync',
+     'dix',
+     'include',
 -    epoll_inc,
  )
  
@@ -25,5 +25,5 @@
  subdir('hw')
 -subdir('abi')
 
- build_tests = get_option('tests') and host_machine.system() != 'windows'
- if build_tests
+ if (get_option('tests') and host_machine.system() != 'windows' and build_xserver)
+     subdir('test')

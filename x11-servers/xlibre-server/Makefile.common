@@ -21,6 +21,8 @@ BUILD_DEPENDS+=	${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs
 RUN_DEPENDS+=	xkeyboard-config>=2.5:x11/xkeyboard-config \
 		xkbcomp:x11/xkbcomp
 
+LIB_DEPENDS+=	libdrm.so:graphics/libdrm
+
 MESON_ARGS+=	-Dxwin=false \
 		-Dxquartz=false \
 		-Ddtrace=false \

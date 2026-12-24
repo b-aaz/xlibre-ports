@@ -11,7 +11,10 @@ LICENSE=	MIT
 CONFLICTS_INSTALL=	xephyr
 
 USES+=		xlibre-cat:server
+
 USE_XORG+=xcb
+
+USE_GL+=	gbm
 
 MESON_ARGS+=	-Dglamor=true
 LIB_DEPENDS+=	libepoxy.so:graphics/libepoxy
